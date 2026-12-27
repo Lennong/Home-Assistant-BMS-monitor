@@ -31,7 +31,7 @@ stop threshold.
 | Controller | ESP32 relay board with onboard SONGLE SLA-05VDC-SL-C 10A relay |
 | Charger | Standard Ninebot / Segway G3 Max charger |
 
-![ESP32 Relay Board](docs/images/relay-board.jpg)
+ESP32 Relay Board: <img width="968" height="733" alt="image" src="https://github.com/user-attachments/assets/4f289ec9-f018-4b46-89c4-a4cbd84ec793" />
 
 Relay board product link: https://www.aliexpress.com/item/1005008498716615.html
 
