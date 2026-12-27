@@ -1,0 +1,298 @@
+substitutions:
+  name: jbd-bms-ble
+  device_description: "Monitor and control a Xiaoxiang Battery Management System (JBD-BMS) via BLE"
+  external_components_source: github://syssi/esphome-jbd-bms@2.6.0
+  mac_address: XX:XX:XX:XX:XX:XX
+  # Default trigger values (now used only as initial values for globals below)
+  start_charge: "40"
+  stop_charge: "80"
+
+esphome:
+  name: ${name}
+  friendly_name: ${name}
+  comment: ${device_description}
+  project:
+    name: "syssi.esphome-jbd-bms"
+    version: 2.4.0
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+external_components:
+  - source: ${external_components_source}
+    refresh: 0s
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  manual_ip:
+    static_ip: XX.XX.XX.XX
+    gateway: XX.XX.XX.XX
+    subnet: 255.255.255.0
+
+ota:
+  platform: esphome
+  on_begin:
+    then:
+      - switch.turn_off: ble_client_switch0
+      - logger.log: "BLE connection suspended for OTA update"
+
+# DEBUG only shows connection info and no battery values.
+# VERBOSE shows battery values (but very noisy). 
+logger:
+  level: DEBUG
+
+mqtt:
+  broker: XX.XX.XX.XX
+  username: !secret mqtt_user
+  password: !secret mqtt_pswd
+  id: mqtt_client
+
+# ─── Globals ────────────────────────────────────────────────────────────────
+# These store the charge thresholds and survive reboots.
+# They are written by the number entities below and read by the automation.
+globals:
+  - id: global_start_charge
+    type: float
+    restore_value: true
+    initial_value: "${start_charge}"
+
+  - id: global_stop_charge
+    type: float
+    restore_value: true
+    initial_value: "${stop_charge}"
+
+# ─── Adjustable threshold sliders (visible in Home Assistant) ────────────────
+number:
+  - platform: template
+    name: "Charge Start Threshold"
+    id: charge_start_threshold
+    unit_of_measurement: "%"
+    icon: mdi:battery-charging-low
+    min_value: 5
+    max_value: 95
+    step: 1
+    optimistic: true
+    restore_value: true
+    initial_value: ${start_charge}
+    set_action:
+      - globals.set:
+          id: global_start_charge
+          value: !lambda "return x;"
+
+  - platform: template
+    name: "Charge Stop Threshold"
+    id: charge_stop_threshold
+    unit_of_measurement: "%"
+    icon: mdi:battery-charging-high
+    min_value: 10
+    max_value: 100
+    step: 1
+    optimistic: true
+    restore_value: true
+    initial_value: ${stop_charge}
+    set_action:
+      - globals.set:
+          id: global_stop_charge
+          value: !lambda "return x;"
+
+ble_client:
+  - id: client0
+    mac_address: ${mac_address}
+
+jbd_bms_ble:
+  - id: bms0
+    ble_client_id: client0
+    update_interval: 10s
+
+binary_sensor:
+  - platform: jbd_bms_ble
+    jbd_bms_ble_id: bms0
+    balancing:
+      name: "balancing"
+    charging:
+      name: "charging"
+    discharging:
+      name: "discharging"
+    online_status:
+      name: "online status"
+
+sensor:
+  - platform: jbd_bms_ble
+    jbd_bms_ble_id: bms0
+    cell_count:
+      name: "cell_count"
+    current:
+      name: "current"
+      id: bms0_current
+    power:
+      name: "power"
+    charging_power:
+      name: "charging power"
+    discharging_power:
+      name: "discharging power"
+    state_of_charge:
+      name: "state of charge"
+      id: state_of_charge
+      on_value:
+        # Start charging relay when SOC drops below the start threshold
+        - if:
+            condition:
+              and:
+                - switch.is_on: charging
+                - lambda: "return x < id(global_start_charge);"
+            then:
+              - switch.turn_on: relay
+        # Stop charging relay when SOC rises above the stop threshold
+        - if:
+            condition:
+              and:
+                - switch.is_on: charging
+                - lambda: "return x > id(global_stop_charge);"
+            then:
+              - switch.turn_off: relay
+    nominal_capacity:
+      name: "nominal capacity"
+      id: bms0_nominal_capacity
+    charging_cycles:
+      name: "charging cycles"
+    capacity_remaining:
+      name: "capacity remaining"
+      id: bms0_capacity_remaining
+    battery_cycle_capacity:
+      name: "battery cycle capacity"
+    total_voltage:
+      name: "total voltage"
+    average_cell_voltage:
+      name: "average cell voltage"
+    delta_cell_voltage:
+      name: "delta cell voltage"
+    min_cell_voltage:
+      name: "min cell voltage"
+    max_cell_voltage:
+      name: "max cell voltage"
+    min_voltage_cell:
+      name: "min voltage cell"
+    max_voltage_cell:
+      name: "max voltage cell"
+    temperature_1:
+      name: "MOS"
+    temperature_2:
+      name: "temperature 2"
+    temperature_3:
+      name: "temperature 3"
+    cell_voltage_1:
+      name: "cell voltage 1"
+    cell_voltage_2:
+      name: "cell voltage 2"
+    cell_voltage_3:
+      name: "cell voltage 3"
+    cell_voltage_4:
+      name: "cell voltage 4"
+    cell_voltage_5:
+      name: "cell voltage 5"
+    cell_voltage_6:
+      name: "cell voltage 6"
+    cell_voltage_7:
+      name: "cell voltage 7"
+    cell_voltage_8:
+      name: "cell voltage 8"
+    cell_voltage_9:
+      name: "cell voltage 9"
+    cell_voltage_10:
+      name: "cell voltage 10"
+    cell_voltage_11:
+      name: "cell voltage 11"
+    cell_voltage_12:
+      name: "cell voltage 12"
+    cell_voltage_13:
+      name: "cell voltage 13"
+    cell_voltage_14:
+      name: "cell voltage 14"
+    cell_voltage_15:
+      name: "cell voltage 15"
+    cell_voltage_16:
+      name: "cell voltage 16"
+    cell_voltage_17:
+      name: "cell voltage 17"
+    operation_status_bitmask:
+      name: "operation status bitmask"
+    errors_bitmask:
+      name: "errors bitmask"
+    balancer_status_bitmask:
+      name: "balancer status bitmask"
+    software_version:
+      name: "software version"
+    short_circuit_error_count:
+      name: "short circuit error count"
+    charge_overcurrent_error_count:
+      name: "charge overcurrent error count"
+    discharge_overcurrent_error_count:
+      name: "discharge overcurrent error count"
+    cell_overvoltage_error_count:
+      name: "cell overvoltage error count"
+    cell_undervoltage_error_count:
+      name: "cell undervoltage error count"
+    charge_overtemperature_error_count:
+      name: "charge overtemperature error count"
+    charge_undertemperature_error_count:
+      name: "charge undertemperature error count"
+    discharge_overtemperature_error_count:
+      name: "discharge overtemperature error count"
+    discharge_undertemperature_error_count:
+      name: "discharge undertemperature error count"
+    battery_overvoltage_error_count:
+      name: "battery overvoltage error count"
+    battery_undervoltage_error_count:
+      name: "battery undervoltage error count"
+
+  # Average current sensor with exponential filtering
+  - platform: copy
+    source_id: bms0_current
+    name: "average current"
+    id: bms0_average_current
+    filters:
+      - exponential_moving_average:
+          alpha: 0.1
+          send_every: 1
+
+select:
+  - platform: jbd_bms_ble
+    jbd_bms_ble_id: bms0
+    read_eeprom_register:
+      name: "read eeprom register"
+      id: read_eeprom_register0
+      optionsmap:
+        0xAA: "Error Counts"
+
+switch:
+  - platform: ble_client
+    ble_client_id: client0
+    name: "enable bluetooth connection"
+    id: ble_client_switch0
+
+  - platform: jbd_bms_ble
+    jbd_bms_ble_id: bms0
+    charging:
+      name: "charging"
+      id: charging
+    discharging:
+      name: "discharging"
+
+  - platform: gpio
+    name: "Relay"
+    pin: GPIO16
+    id: relay
+    restore_mode: ALWAYS_OFF # Keeps relay off on boot/power loss
+
+text_sensor:
+  - platform: jbd_bms_ble
+    jbd_bms_ble_id: bms0
+    errors:
+      name: "errors"
+    operation_status:
+      name: "operation status"
+    device_model:
+      name: "device model"
