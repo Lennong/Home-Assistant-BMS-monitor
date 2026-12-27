@@ -59,4 +59,4 @@ note the MAC address of the JBD-BMS device.
 ### 2. ESPHome
 
 Copy `esphome/charger.yaml` into your ESPHome config, create a
-`secrets.yaml` next to it and fill in relevant passwords.
+`secrets.yaml` next to it and fill in relevant user and passwords.
