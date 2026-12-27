@@ -33,7 +33,7 @@ stop threshold.
 
 ![ESP32 Relay Board](docs/images/relay-board.jpg)
 
-Relay board product link: [**[Add your AliExpress / Amazon link here]**](https://www.aliexpress.com/item/1005008498716615.html)
+Relay board product link: https://www.aliexpress.com/item/1005008498716615.html
 
 See [docs/hardware.md](docs/hardware.md) and [docs/wiring.md](docs/wiring.md)
 for wiring and safety information.
