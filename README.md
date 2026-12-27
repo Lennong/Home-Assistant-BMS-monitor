@@ -15,6 +15,7 @@ stop threshold.
 - MOS / battery temperatures
 - Charging, discharging, balancing and online status
 - BMS error counts and status bitmasks
+- Control charger and BLE connection ON/OFF on the ESP32 board
 - Adjustable Charge Start / Stop thresholds in Home Assistant
   - Defaults: Start at 40%, Stop at 80%
   - Thresholds are stored as globals and survive reboots
@@ -47,9 +48,6 @@ for wiring and safety information.
    - SOC > Stop Threshold (e.g. 80%) and BMS charging is enabled -> Relay OFF
 4. The hysteresis between the two thresholds prevents rapid relay switching.
 
-This creates a simple, fully local charging loop - Home Assistant
-is only used for monitoring and changing the thresholds.
-
 ## Installation
 
 ### 1. Find your BMS MAC address
@@ -60,10 +58,4 @@ note the MAC address of the JBD-BMS device.
 ### 2. ESPHome
 
 Copy `esphome/charger.yaml` into your ESPHome config, create a
-`secrets.yaml` next to it from `secrets.yaml.example`, and change:
-
-```yaml
-substitutions:
-  mac_address: "11:22:33:44:55:66"  # <- your BMS MAC
-  start_charge: "40"
-  stop_charge: "80"
+`secrets.yaml` next to it and fill in relevant passwords.
