@@ -6,7 +6,8 @@ via its Xiaoxiang / JBD-BMS over Bluetooth Low Energy.
 An ESP32 polls the BMS every 10 seconds and switches a relay in
 series with the charger when the State of Charge falls below your
 start threshold, and switches it off when it rises above your
-stop threshold.
+stop threshold. Thresholds are movable 'live' and applied immediately.
+Relay and BLE connection on ESP32 board can be controlled in Home Assistant. 
 
 ## Features
 
@@ -15,8 +16,8 @@ stop threshold.
 - MOS / battery temperatures
 - Charging, discharging, balancing and online status
 - BMS error counts and status bitmasks
-- Control charger and BLE connection ON/OFF on the ESP32 board
-- Adjustable Charge Start / Stop thresholds in Home Assistant
+- Control charger and BLE connection ON/OFF on the ESP32 board in Home Assistant
+- Adjustable 'live' slidable Charge Start / Stop thresholds in Home Assistant
   - Defaults: Start at 40%, Stop at 80%
   - Thresholds are stored as globals and survive reboots
 - Relay is forced OFF on boot / power loss
