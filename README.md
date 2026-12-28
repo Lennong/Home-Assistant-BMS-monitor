@@ -1,7 +1,6 @@
 # Home Assistant - BMS Monitor
 
-Monitor and automatically control charging for a scooter
-via its Xiaoxiang / JBD-BMS over Bluetooth Low Energy.
+Monitor and control a Xiaoxiang Battery Management System (JBD-BMS) via BLE
 
 An ESP32 polls the BMS every 10 seconds and switches a relay in
 series with the charger when the State of Charge falls below your
@@ -28,7 +27,7 @@ Relay and BLE connection on ESP32 board can be controlled in Home Assistant.
 
 | Component | Details |
 | :--- | :--- |
-| Scooter | BMS | Xiaoxiang / JBD-BMS (BLE) |
+| BMS | Xiaoxiang / JBD-BMS (BLE) |
 | Controller | ESP32 relay board with onboard SONGLE SLA-05VDC-SL-C 10A relay |
 | Charger |
 
@@ -52,8 +51,8 @@ for wiring and safety information.
 
 ### 1. Find your BMS MAC address
 
-Use a BLE scanner on your phone / laptop near the scooter and
-note the MAC address of the JBD-BMS device.
+Use the factory app and scan for your JBD-BMS device and
+note the MAC address of it.
 
 ### 2. ESPHome
 
