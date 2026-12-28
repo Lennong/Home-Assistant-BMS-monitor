@@ -11,7 +11,7 @@ Relay and BLE connection on ESP32 board can be controlled in Home Assistant.
 ## Features
 
 - SOC, total voltage, current, power, capacity remaining and charging cycles
-- All (17) individual cell voltages, min/max and delta voltage
+- All (17) individual cell voltages, min/max and delta voltage (adjust number)
 - MOS / battery temperatures
 - Charging, discharging, balancing and online status
 - BMS error counts and status bitmasks
