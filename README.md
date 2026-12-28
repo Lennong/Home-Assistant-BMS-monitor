@@ -1,6 +1,6 @@
-# Home Assistant - BMS Monitor (Ninebot G3 Max)
+# Home Assistant - BMS Monitor
 
-Monitor and automatically control charging for a Ninebot G3 Max
+Monitor and automatically control charging for a scooter
 via its Xiaoxiang / JBD-BMS over Bluetooth Low Energy.
 
 An ESP32 polls the BMS every 10 seconds and switches a relay in
@@ -28,10 +28,9 @@ Relay and BLE connection on ESP32 board can be controlled in Home Assistant.
 
 | Component | Details |
 | :--- | :--- |
-| Scooter | Ninebot G3 Max |
-| BMS | Xiaoxiang / JBD-BMS (BLE) |
+| Scooter | BMS | Xiaoxiang / JBD-BMS (BLE) |
 | Controller | ESP32 relay board with onboard SONGLE SLA-05VDC-SL-C 10A relay |
-| Charger | Standard Ninebot / Segway G3 Max charger |
+| Charger |
 
 ESP32 Relay Board: <img width="968" height="733" alt="image" src="https://github.com/user-attachments/assets/4f289ec9-f018-4b46-89c4-a4cbd84ec793" />
 
